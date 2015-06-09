@@ -48,27 +48,27 @@ TABLE **prev_rem_inputs_table**
 *     prev_rem_inputs_number INTEGER UNSIGNED PRIMARY KEY NOT NULL
 *     prev_rem_inputs_category VARCHAR(60) NOT NULL
 
-TABLE shape_table
+TABLE **shape_table**
 *     shape_number INTEGER UNSIGNED PRIMARY KEY NOT NULL
 *     shape_category VARCHAR(35) NOT NULL
 
-TABLE structure_table
+TABLE **structure_table**
 *     structure_number INTEGER UNSIGNED PRIMARY KEY NOT NULL
 *     structure_category VARCHAR(40) NOT NULL
 
-TABLE vegetation_table
+TABLE **vegetation_table**
 *     vegetation_number INTEGER UNSIGNED PRIMARY KEY NOT NULL
 *     vegetation_category VARCHAR(45) NOT NULL
 
-TABLE proj_year_cat_table
+TABLE **proj_year_cat_table**
 *     proj_year_cat_number INTEGER UNSIGNED PRIMARY KEY NOT NULL
 *     proj_range_of_years VARCHAR(22)
 
-TABLE geo_indicator_table
+TABLE **geo_indicator_table**
 *     geo_indicator CHAR(1) PRIMARY KEY NOT NULL
 *     geo_system_name VARCHAR(80) NOT NULL
 
-TABLE nrrss_record_table
+TABLE **nrrss_record_table**
 *     nrrss_number INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY NOT NULL
 *     nrrss_archived CHAR(1)
 *     node_number INTEGER UNSIGNED REFERENCES nrrss_node_table
@@ -84,11 +84,11 @@ TABLE nrrss_record_table
 *     numeration_within_host_doc VARCHAR(100)
 *     location_with_host_doc VARCHAR(255)
 
-TABLE state_terr_num_nrrss_num_table
+TABLE **state_terr_num_nrrss_num_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     state_terr_number INTEGER UNSIGNED REFERENCES state_territory_table
 
-TABLE activities_other_table
+TABLE **activities_other_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     activities_other_text1 TEXT
 *     activities_other_text2 TEXT
@@ -101,44 +101,44 @@ TABLE activities_other_table
 *     activities_other_text9 TEXT
 *     activities_other_text10 TEXT
 
-TABLE source_data_type_table
+TABLE **source_data_type_table**
 *     source_data_type_number INTEGER UNSIGNED PRIMARY KEY
 *     source_material VARCHAR(100)
 
-TABLE record_last_updated_table
+TABLE **record_last_updated_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     updated_by_user_num INTEGER UNSIGNED
 *     nrrss_last_modified_at DATETIME
 
-TABLE proj_intent_num_nrrss_num_table
+TABLE **proj_intent_num_nrrss_num_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     proj_intent_number INTEGER UNSIGNED REFERENCES proj_intent_table
 
-TABLE misc_act_num_nrrss_num_table
+TABLE **misc_act_num_nrrss_num_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     misc_activities_number INTEGER UNSIGNED REFERENCES miscellaneous_activities_table
 
-TABLE flow_num_nrrss_num_table
+TABLE **flow_num_nrrss_num_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     flow_number INTEGER UNSIGNED REFERENCES flow_table
 
-TABLE prev_rem_inp_num_nrrss_num_table
+TABLE **prev_rem_inp_num_nrrss_num_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     prev_rem_inputs_number INTEGER UNSIGNED REFERENCES prev_rem_inputs_table
 
-TABLE shape_num_nrrss_num_table
+TABLE **shape_num_nrrss_num_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     shape_number INTEGER UNSIGNED REFERENCES shape_table
 
-TABLE structure_num_nrrss_num_table
+TABLE **structure_num_nrrss_num_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     structure_number INTEGER UNSIGNED REFERENCES structure_table
 
-TABLE vegetation_num_nrrss_num_table
+TABLE **vegetation_num_nrrss_num_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     vegetation_number INTEGER UNSIGNED REFERENCES vegetation_table
 
-TABLE geographic_table
+TABLE **geographic_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     lat_deg CHAR(2)
 *     lat_min CHAR(2)
@@ -149,13 +149,13 @@ TABLE geographic_table
 *     lon_sec CHAR(2)
 *     lon_direction CHAR(1)
 
-TABLE utm_table
+TABLE **utm_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     northings CHAR(10)
 *     eastings CHAR(10)
 *     zone CHAR(2)
 
-TABLE proj_ident_table
+TABLE **proj_ident_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     proj_name VARCHAR(120)
 *     stream_name VARCHAR(100)
@@ -171,30 +171,30 @@ TABLE proj_ident_table
 *     proj_website VARCHAR(255)
 *     proj_ongoing CHAR(1)
 
-TABLE monitoring_focus_table
+TABLE **monitoring_focus_table**
 *     monitoring_focus_number INTEGER UNSIGNED PRIMARY KEY NOT NULL
 *     monitoring_focus_type VARCHAR(40)
 
-TABLE monitor_num_nrrss_num_table
+TABLE **monitor_num_nrrss_num_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     monitoring_focus_number INTEGER UNSIGNED REFERENCES monitoring_focus_table
 
-TABLE dollar_table
+TABLE **dollar_table**
 *     dollar_number INTEGER UNSIGNED PRIMARY KEY NOT NULL
 *     dollar_abbrev CHAR(2) NOT NULL
 *     dollar_name VARCHAR(25)
 
-TABLE area_unit_table
+TABLE **area_unit_table**
 *     area_unit_number INTEGER UNSIGNED PRIMARY KEY NOT NULL
 *     area_unit_abbrev CHAR(2) NOT NULL
 *     area_unit_name VARCHAR(20)
 
-TABLE linear_unit_table
+TABLE **linear_unit_table**
 *     linear_unit_number INTEGER UNSIGNED PRIMARY KEY NOT NULL
 *     linear_unit_abbrev CHAR(2) NOT NULL
 *     linear_unit_name VARCHAR(20)
 
-TABLE proj_activities_table
+TABLE **proj_activities_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     proj_size DOUBLE(30,4) UNSIGNED
 *     area_unit_number INTEGER UNSIGNED REFERENCES area_unit_table
@@ -213,11 +213,11 @@ TABLE proj_activities_table
 *     proj_size_ind CHAR(1)
 *     proj_length_ind CHAR(1)
 
-TABLE waterway_table
+TABLE **waterway_table**
 *     water_number INTEGER UNSIGNED PRIMARY KEY NOT NULL
 *     waterway_type VARCHAR(30) NOT NULL
 
-TABLE proj_contact_table
+TABLE **proj_contact_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     proj_cont_last_name VARCHAR(30) NOT NULL
 *     proj_cont_affiliation VARCHAR(255)
@@ -225,7 +225,7 @@ TABLE proj_contact_table
 *     proj_cont_phone_number VARCHAR(20)
 *     proj_cont_email VARCHAR(100)
 
-TABLE source_data_cit_table
+TABLE **source_data_cit_table**
 *     source_data_cit_number INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY NOT NULL
 *     primary_responsibility VARCHAR(255)
 *     title_host_document VARCHAR(255)
@@ -247,20 +247,20 @@ TABLE source_data_cit_table
 *     sdc_updated_by_user_num INTEGER UNSIGNED
 *     sdc_manually_updated CHAR(1)
 
-TABLE water_num_nrrss_num_table
+TABLE **water_num_nrrss_num_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     water_number INTEGER UNSIGNED REFERENCES waterway_table
 
-TABLE source_data_cit_num_nrrss_num_table
+TABLE **source_data_cit_num_nrrss_num_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     source_data_cit_number INTEGER UNSIGNED REFERENCES source_data_cit_table
 
-TABLE user_manager_table
+TABLE **user_manager_table**
 *     user_number INTEGER UNSIGNED REFERENCES nrrss_user_table
 *     node_number INTEGER UNSIGNED REFERENCES nrrss_node_table
 *     user_indicator CHAR(1)
 
-TABLE new_user_table
+TABLE **new_user_table**
 *     new_user_number INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY NOT NULL
 *     new_logon VARCHAR(120) NOT NULL
 *     new_last_name VARCHAR(30) NOT NULL
@@ -270,7 +270,7 @@ TABLE new_user_table
 *     node_number INTEGER UNSIGNED REFERENCES nrrss_node_table
 *     new_user_datestamp DATETIME
 
-TABLE phone_conversations_table
+TABLE **phone_conversations_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     phone_conv_last_name VARCHAR(30) NOT NULL
 *     phone_conv_first_name VARCHAR(20)
@@ -280,7 +280,7 @@ TABLE phone_conversations_table
 *     phone_conv_date_of_call DATE
 *     phone_conv_email VARCHAR(100)
 
-TABLE species_table
+TABLE **species_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     s1_scientific_name VARCHAR(80)
 *     s1_common_name VARCHAR(80)
@@ -308,6 +308,6 @@ TABLE species_table
 *     s5_introduced CHAR(1)
 *     s5_eradicate CHAR(1)
 
-TABLE memo_table
+TABLE **memo_table**
 *     nrrss_number INTEGER UNSIGNED REFERENCES nrrss_record_table
 *     memo TEXT 
